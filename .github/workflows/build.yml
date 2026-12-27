@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+      - run: unzip -o universal_weapons1.1.zip -d proje
+      - run: gradle build
+        working-directory: proje
+      - run: unzip -l proje/build/libs/universal_weapons-1.1.jar | grep UniversalWeapons.class
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: proje/build/libs/*.jar
